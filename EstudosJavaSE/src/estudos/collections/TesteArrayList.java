@@ -45,13 +45,23 @@ public class TesteArrayList {
 	            funcionario.exibirDados();
 	            System.out.println("----------------");
      	}
+		 
+		 funcionarios.sort(
+				    Comparator.comparingDouble(Funcionario::getSalario).reversed()
+				);
+		 
+		 for (Funcionario funcionario : funcionarios) {
+	            funcionario.exibirDados();
+	            System.out.println("----------------");
+  	}
 		
 	}
 	
     public static void main(String[] args) { 
     	
     	String nomeBusca = "MARIA";
-    	    	
+    	
+     	    	
 
         List<Funcionario> funcionarios = new ArrayList<>();
 
@@ -59,7 +69,17 @@ public class TesteArrayList {
         funcionarios.add(new Funcionario("Carlos", "Gerente", 10000.00));
         funcionarios.add(new Funcionario("Maria", "Analista de Dados", 8000.00));
         
-        exibirFuncionarios(funcionarios);
+        //exibirFuncionarios(funcionarios);       
+     
+        
+        Funcionario funcionario1 =
+        	    new Funcionario("Carlos", "Gerente", 10000.00);
+
+        	Funcionario funcionario2 =
+        	    new Funcionario("Carlos", "Desenvolvedor", 8000.00);
+        
+        System.out.println(funcionario1 == funcionario2);
+        System.out.println(funcionario1.equals(funcionario2));
         
        // pesquisarFuncionario(funcionarios, nomeBusca);
         

@@ -6,6 +6,22 @@ public class Funcionario {
 	private String cargo;
 	private double salario;
 	
+	@Override
+	public boolean equals(Object obj) {
+
+	    if (this == obj) {
+	        return true;
+	    }
+
+	    if (obj == null || getClass() != obj.getClass()) {
+	        return false;
+	    }
+
+	    Funcionario outro = (Funcionario) obj;
+
+	    return nome.equalsIgnoreCase(outro.nome);
+	}
+	
 	
 	public Funcionario(String nome, String cargo, double salario) {
         this.nome = nome;
