@@ -9,6 +9,8 @@ public class TesteLinkedHashMap {
     public static void main(String[] args) {
 
         Map<String, Double> produtos = new LinkedHashMap<>();
+        
+        
 
         produtos.put("BR001", 89.90);
         produtos.put("CL001", 129.90);
@@ -32,7 +34,8 @@ public class TesteLinkedHashMap {
         System.out.println("\n");
         
         for (Map.Entry<String, Double> produto : produtos.entrySet()){
-        	if (produto.getValue() > 100){
+        	double preco = produto.getValue();
+        	if (preco > 100.00){
         		System.out.println(
                         "Código: " + produto.getKey()
                         + " | Preço: R$ " + produto.getValue()
